@@ -1,0 +1,82 @@
+.expenseform-container {
+  padding: 1rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 350px;
+  border: 1px solid #E5E7EB;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  height: 350px;
+}
+
+.expenseform-title {
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.form-input {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+label {
+  display: flex;
+  color: #6B7280;
+}
+
+input {
+  padding: 0.8rem 0.5rem;
+  border-radius: 12px;
+  width: 100%;
+  border: 1px solid #d1d5db;
+  color: #111827;
+}
+
+input::placeholder {
+  color: #9CA3AF;
+}
+
+select {
+  padding: 0.8rem 0.5rem;
+  border-radius: 12px;
+  width: 100%;
+  border: 1px solid #d1d5db;
+}
+
+
+.form-input input:focus,
+.form-input select:focus {
+  outline: 2px solid #2563EB;
+  outline-offset: 0;
+  border-color: transparent;
+}
+
+.form-button {
+  padding: 0.8rem;
+  color: white;
+  background-color: #2563EB;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+
+#amount::-webkit-outer-spin-button,
+#amount::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+#amount {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}

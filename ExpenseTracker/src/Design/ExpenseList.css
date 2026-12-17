@@ -1,0 +1,49 @@
+/* Outer card */
+.expenselist-container {
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  padding: 1rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 800px;
+  box-sizing: border-box; /* kasama ang padding at border sa width */
+}
+
+/* Tanggal ang bullet, default padding at margin ng <ul> */
+.expense-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.expense-item {
+  width: 100%;
+  margin-bottom: 0.75rem;
+}
+
+/* FLEX PARENT: buong lapad ng <li> */
+.expense-wrapper {
+  display: flex;
+  align-items: center; /* vertical centering */
+  justify-content: space-between;
+  width: 100%;
+}
+
+/* LEFT: kinukuha ang lahat ng sobrang space, kaya natutulak ang right sa dulo */
+.expense-left-texts {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  flex: 1;
+}
+
+/* RIGHT: nasa pinakadulo ng kanan */
+.expense-right-texts {
+  display: flex;
+  align-items: center;
+  gap: 1rem; /* pagitan ng amount, Edit, Delete */
+  margin-left: auto; /* backup na pantulak sa kanan */
+}
