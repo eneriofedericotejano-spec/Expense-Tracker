@@ -1,6 +1,20 @@
+import { useState } from 'react';
 import '../Design/EditModal.css';
 
+
 export default function EditModal({ expense, onSave, onClose }) {
+
+  const [input, setInput] = useState({
+    title: expense.title,
+    amount: expense.amount,
+    category: expense.category,
+  });
+
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    onSave(expense.id, input.title, input.amount, input.category);
+  }
 
   return (
     <div className="modal-overlay">
@@ -14,24 +28,37 @@ export default function EditModal({ expense, onSave, onClose }) {
           Edit Expense
         </p>
 
-    
-        <form>
+        <form onSubmit={handleSubmit}>
           <div className="form-input">
             <label htmlFor="edit-title">Title</label>
-    
-            <input type="text" id="edit-title" name="title" />
+            <input
+              type="text"
+              id="edit-title"
+              name="title"
+              value={input.title}
+              onChange={(e) => setInput({ ...input, title: e.target.value })}
+            />
           </div>
 
           <div className="form-input">
             <label htmlFor="edit-amount">Amount</label>
-         
-            <input type="number" id="edit-amount" name="amount" />
+            <input
+              type="number"
+              id="edit-amount"
+              name="amount"
+              value={input.amount}
+              onChange={(e) => setInput({ ...input, amount: e.target.value })}
+            />
           </div>
 
           <div className="form-input">
             <label htmlFor="edit-category">Category</label>
-   
-            <select id="edit-category" name="category">
+            <select
+              id="edit-category"
+              name="category"
+              value={input.category}
+              onChange={(e) => setInput({ ...input, category: e.target.value })}
+            >
               <option value="Food">Food</option>
               <option value="Bill">Bill</option>
               <option value="Transportation">Transportation</option>
@@ -40,8 +67,7 @@ export default function EditModal({ expense, onSave, onClose }) {
           </div>
 
           <div className="modal-actions">
-      
-            <button type="button" className="cancel-button">
+            <button type="button" className="cancel-button" onClick={onClose}>
               Cancel
             </button>
             <button type="submit" className="form-button">
